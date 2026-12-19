@@ -1,11 +1,13 @@
-name: Mika Dev APK
+name: Maro Dev APK
 
-# Build a dev APK from any branch on demand (Actions › Mika Dev APK › Run workflow).
+# Build a dev APK on push to main or on demand (Actions › Maro Dev APK › Run workflow).
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -13,7 +15,7 @@ concurrency:
 
 jobs:
   apk:
-    name: Build and upload Mika Dev
+    name: Build and upload Maro Dev
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -37,27 +39,40 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist/test-apk
-          task_apk_name="Mika-Dev-${GITHUB_SHA::7}.apk"
+          task_apk_name="Maro-Dev-${GITHUB_SHA::7}.apk"
           cp app/build/outputs/apk/debug/app-debug.apk "dist/test-apk/${task_apk_name}"
           (cd dist/test-apk && sha256sum *.apk > SHA256SUMS.txt)
           {
-            printf '%s\n' '## Mika Dev test APK'
-            printf '%s\n' 'Download the Mika-Dev artifact below, unzip it, and install the APK.'
-            printf '%s\n' 'Package: com.wangzan101.mika.dev. It installs alongside Mika; configure its model and phone permissions separately.'
+            printf '%s\n' '## Maro Dev test APK'
+            printf '%s\n' 'Download the Maro-Dev artifact below, unzip it, and install the APK.'
+            printf '%s\n' 'Package: com.wangzan101.mika.dev, label Maro. It installs alongside Mika; configure its model and phone permissions separately.'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload test APK
         uses: actions/upload-artifact@v7
         with:
-          name: Mika-Dev-${{ github.sha }}
+          name: Maro-Dev-${{ github.sha }}
           path: dist/test-apk/
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
+
+      - name: Publish prerelease with APK
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="maro-dev-${GITHUB_SHA::7}"
+          gh release create "$tag" dist/test-apk/*.apk dist/test-apk/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "Maro Dev ${GITHUB_SHA::7}" \
+            --notes "Debug Maro APK (fork of Mika, Apache-2.0). Package com.wangzan101.mika.dev, installs alongside Mika. SHA-256 in SHA256SUMS.txt." \
+          || gh release upload "$tag" dist/test-apk/*.apk dist/test-apk/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
       - name: Upload test reports on failure
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: Mika-Dev-test-results-${{ github.sha }}
+          name: Maro-Dev-test-results-${{ github.sha }}
           path: |
             app/build/test-results/testDebugUnitTest/
             app/build/reports/tests/testDebugUnitTest/
