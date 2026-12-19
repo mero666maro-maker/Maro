@@ -39,6 +39,10 @@ object ProviderKeySites {
     )
 
     /** [baseUrl] 对得上的官方 Key 申请页:先按预设地址,再按主机名;认不出(含地址不合法)为 null。 */
-    fun forBaseUrl(baseUrl: String): String? =
-        ProviderPresets.forBaseUrl(baseUrl)?.let { byPreset[it.baseUrl] } ?: byHost[baseUrl.trim().toHttpUrlOrNull()?.host]
+    fun forBaseUrl(baseUrl: String): String? {
+        val preset = ProviderPresets.forBaseUrl(baseUrl)
+        // Anonymous free-tier presets need no key, so no key page.
+        if (preset?.keyOptional == true) return null
+        return preset?.let { byPreset[it.baseUrl] } ?: byHost[baseUrl.trim().toHttpUrlOrNull()?.host]
+    }
 }
