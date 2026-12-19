@@ -77,6 +77,11 @@ object Vendors {
     private const val KLING = "kling"
 
     val all: List<Vendor> = listOf(
+        // Maro fork: free no-key providers first, visible without scrolling in setup.
+        Vendor("kilo", "Kilo (free, no key)", presets = listOf("Kilo")),
+        Vendor("pollinations", "Pollinations (free, no key)", presets = listOf("Pollinations")),
+        Vendor("ovh", "Ovh (free, no key)", presets = listOf("Ovh")),
+        Vendor("aihorde", "Aihorde (free, no key)", presets = listOf("Aihorde")),
         Vendor("deepseek", "DeepSeek", presets = listOf("DeepSeek"), search = WebSearchProvider.DeepSeek,
             keyUrl = "https://platform.deepseek.com/api_keys"),
         Vendor("bailian", "通义千问 · 阿里云百炼", presets = listOf("通义千问", "阿里云百炼 Token Plan"), voice = "bailian",
@@ -125,10 +130,6 @@ object Vendors {
         Vendor("you", "You.com", search = WebSearchProvider.You, keyUrl = "https://you.com/platform"),
         Vendor("exa", "Exa", search = WebSearchProvider.Exa, keyUrl = "https://dashboard.exa.ai/api-keys"),
         Vendor("jina", "Jina", search = WebSearchProvider.Jina, keyUrl = "https://jina.ai/api-dashboard"),
-        Vendor("kilo", "Kilo (free, no key)", presets = listOf("Kilo")),
-        Vendor("pollinations", "Pollinations (free, no key)", presets = listOf("Pollinations")),
-        Vendor("ovh", "Ovh (free, no key)", presets = listOf("Ovh")),
-        Vendor("aihorde", "Aihorde (free, no key)", presets = listOf("Aihorde")),
         Vendor("ollama-cloud", "Ollama 网页搜索", search = WebSearchProvider.Ollama, keyUrl = "https://ollama.com/settings/keys"),
     )
 
