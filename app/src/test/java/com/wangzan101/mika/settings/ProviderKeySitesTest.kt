@@ -46,10 +46,18 @@ class ProviderKeySitesTest {
         val unmapped = setOf("OpenCode Go")
         // 自建(本机地址)和自定义(空地址)不在内;映射表跟着预设清单走,漏了就失败
         val missing = ProviderPresets.all
-            .filter { !it.selfHosted && it.baseUrl.isNotEmpty() }
+            .filter { !it.selfHosted && !it.keyOptional && it.baseUrl.isNotEmpty() }
             .filter { it.label !in unmapped }
             .filter { ProviderKeySites.forBaseUrl(it.baseUrl) == null }
             .map { it.label }
         assertEquals("以下预设缺官方 Key 申请页映射: $missing", emptyList<String>(), missing)
+    }
+
+    @Test
+    fun `免 Key 预设不给申请页`() {
+        // Anonymous free tiers (Kilo/Pollinations/Ovh/Aihorde) need no key page.
+        val optional = ProviderPresets.all.filter { it.keyOptional }
+        assertEquals(listOf("Kilo", "Pollinations", "Ovh", "Aihorde"), optional.map { it.label })
+        for (preset in optional) assertNull(preset.label, ProviderKeySites.forBaseUrl(preset.baseUrl))
     }
 }
