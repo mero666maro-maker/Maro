@@ -143,7 +143,7 @@ data class AddForm(
         get() = if (urlProblem == null && LocalHosts.unencryptedRemote(baseUrl)) tr(R.string.model_url_unencrypted) else null
 
     /** 自己跑的服务和自定义的 OpenAI 兼容接口(多半是本地服务)可以不填 Key,其余都要。 */
-    val keyRequired: Boolean get() = !isSelfHosted && !(isCustom && kind == ProviderConfig.Kind.OpenAiCompat)
+    val keyRequired: Boolean get() = !isSelfHosted && !presetFor(preset).keyOptional && !(isCustom && kind == ProviderConfig.Kind.OpenAiCompat)
 
     /** Key 里还有放不进请求头的字符:两个保存动作都不能发请求、也不能把 Key 存下来。 */
     val keyRejected: Boolean get() = keyNotice == ApiKeyText.Notice.IllegalCharacters
