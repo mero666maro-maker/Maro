@@ -15,7 +15,11 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
  *   以及清单里单独写明、同样固定提交的 GitHub 原始文件(许可证原文)。镜像只镜像 GitHub 发布附件。
  */
 object DownloadUrls {
-    private val release = "${MikaLinks.RELEASES}/download/".toHttpUrl()
+    /** Maro fork releases: the only trusted source for APK updates. */
+    private val maroRelease = "${MikaLinks.RELEASES}/download/".toHttpUrl()
+    /** Upstream Mika releases: still trusted for voice-pack/catalog files (not APK updates). */
+    private val upstreamRelease = "https://github.com/wangzan101/Mika/releases/download/".toHttpUrl()
+    private val packReleases = listOf(maroRelease, upstreamRelease)
     private val commit = "[0-9a-f]{40}"
     /** 上游主机和它的固定提交路径形式:`/<作者>/<仓库>/resolve/<提交>/…`、`/<作者>/<仓库>/<提交>/…`。 */
     private val upstream = mapOf(
@@ -27,8 +31,9 @@ object DownloadUrls {
     fun requireRelease(url: String, suffix: String?) {
         val parsed = url.toHttpUrl()
         requireHttps(parsed)
-        require(parsed.host == release.host)
-        require(parsed.encodedPath.startsWith(release.encodedPath))
+        // APK updates only from the Maro fork; voice packs may also come from upstream Mika releases.
+        val trusted = if (suffix.equals(".apk", ignoreCase = true)) listOf(maroRelease) else packReleases
+        require(trusted.any { parsed.host == it.host && parsed.encodedPath.startsWith(it.encodedPath) })
         requireSuffix(parsed, suffix)
     }
 
@@ -43,8 +48,8 @@ object DownloadUrls {
             return
         }
         require(mirrors.any { url == it.prefix + official }) { "not an official or configured mirror URL" }
-        // 更新包的官方地址调用方已先验过;语音包有两种官方地址,镜像只能套在 Release 地址上。
-        if (suffix == null) requireRelease(official, null)
+        // Mirror may only wrap a trusted official URL: Maro APK, or Maro/upstream voice-pack release.
+        requireRelease(official, suffix)
         val parsed = url.toHttpUrl()
         require(parsed.isHttps)
         require(parsed.username.isEmpty() && parsed.password.isEmpty())
@@ -53,7 +58,7 @@ object DownloadUrls {
 
     private fun requireOfficialPackUrl(url: String) {
         val parsed = url.toHttpUrl()
-        if (parsed.host == release.host) return requireRelease(url, null)
+        if (parsed.host == maroRelease.host) return requireRelease(url, null)
         requireHttps(parsed)
         val path = requireNotNull(upstream[parsed.host]) { "not a trusted voice-pack host" }
         require(parsed.query == null && parsed.fragment == null)
