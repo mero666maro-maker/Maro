@@ -186,8 +186,8 @@ internal object CallPolicy {
                     else com.wangzan101.mika.R.string.calls_default_greeting,
                 )
             }.getOrElse {
-                if (hasTask) "Hello, I'm Mika, an AI phone assistant. Is now a good time to talk?"
-                else "Hello, I'm Mika, an AI phone assistant. Is there anything you'd like me to pass along?"
+                if (hasTask) "Hello, I'm Maro, an AI phone assistant. Is now a good time to talk?"
+                else "Hello, I'm Maro, an AI phone assistant. Is there anything you'd like me to pass along?"
             }
         }
         return if (hasTask && greeting == DEFAULT_GREETING) TASK_GREETING else greeting
