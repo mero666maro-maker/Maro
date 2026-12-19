@@ -125,6 +125,10 @@ object Vendors {
         Vendor("you", "You.com", search = WebSearchProvider.You, keyUrl = "https://you.com/platform"),
         Vendor("exa", "Exa", search = WebSearchProvider.Exa, keyUrl = "https://dashboard.exa.ai/api-keys"),
         Vendor("jina", "Jina", search = WebSearchProvider.Jina, keyUrl = "https://jina.ai/api-dashboard"),
+        Vendor("kilo", "Kilo (free, no key)", presets = listOf("Kilo")),
+        Vendor("pollinations", "Pollinations (free, no key)", presets = listOf("Pollinations")),
+        Vendor("ovh", "Ovh (free, no key)", presets = listOf("Ovh")),
+        Vendor("aihorde", "Aihorde (free, no key)", presets = listOf("Aihorde")),
         Vendor("ollama-cloud", "Ollama 网页搜索", search = WebSearchProvider.Ollama, keyUrl = "https://ollama.com/settings/keys"),
     )
 

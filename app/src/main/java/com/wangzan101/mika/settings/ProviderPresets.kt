@@ -27,6 +27,8 @@ data class ProviderPreset(
     val reasoningLevels: List<String> = emptyList(),
     /** 地址中含有需要用户替换的参数(如 {account_id})或服务商要求填入个性化端点:界面上允许编辑地址。 */
     val urlEditable: Boolean = false,
+    /** Anonymous free tier: no API key needed (key field may stay empty). */
+    val keyOptional: Boolean = false,
 )
 
 object ProviderPresets {
@@ -115,6 +117,11 @@ object ProviderPresets {
         // Cloudflare Workers AI: OpenAI 兼容端点,地址中的 {account_id} 需替换为用户的 Cloudflare 账户 ID
         ProviderPreset("Cloudflare Workers AI", ProviderConfig.Kind.OpenAiCompat, "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1", caps(vision = true, context = 128_000), familyTokens = listOf("llama-3.3", "gpt-oss", "llama-4", "llama", "gemma", "mistral"), urlEditable = true),
         // 自己机器上跑的:地址是本机的默认端口,跑在电脑上时改成电脑的局域网地址;不要 Key
+        // Anonymous free tiers (no key needed), added in the Maro fork. Screen data goes to these third parties.
+        ProviderPreset("Kilo", ProviderConfig.Kind.OpenAiCompat, "https://api.kilo.ai/api/gateway", caps(vision = true, context = 256_000), keyOptional = true),
+        ProviderPreset("Pollinations", ProviderConfig.Kind.OpenAiCompat, "https://text.pollinations.ai/v1", caps(context = 128_000), keyOptional = true),
+        ProviderPreset("Ovh", ProviderConfig.Kind.OpenAiCompat, "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1", caps(context = 128_000), keyOptional = true),
+        ProviderPreset("Aihorde", ProviderConfig.Kind.OpenAiCompat, "https://oai.aihorde.net/v1", caps(), keyOptional = true),
         ProviderPreset("Ollama", ProviderConfig.Kind.OpenAiCompat, "http://127.0.0.1:11434/v1", caps(), selfHosted = true),
         ProviderPreset("LM Studio", ProviderConfig.Kind.OpenAiCompat, "http://127.0.0.1:1234/v1", caps(), selfHosted = true),
         ProviderPreset("自定义", ProviderConfig.Kind.OpenAiCompat, "", caps()),
