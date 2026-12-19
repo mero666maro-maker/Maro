@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">ياخشىمۇسىز، مەن مۇكا</string>
+    <string name="welcome_title">ياخشىمۇسىز، مەن Maro</string>
     <string name="welcome_lead">تېلېفونىڭىزدىكى شەخسىي ياردەمچى.\nنېمە قىلىدىغانلىقىڭىزنى ئېيتسىڭىز، ئارقا سۇپىدا سىزنىڭ ئورنىڭىزدا پۈتتۈرىمەن.</string>
     <string name="welcome_note">باشلاشتىن بۇرۇن بىر مودېل سەپلەش ۋە تېلېفون مەشغۇلاتىنى ئېچىش كېرەك، تەخمىنەن 3 مىنۇت</string>
     <string name="welcome_start">تەڭشەشنى باشلاش</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">Yaxshimusiz, men Muka</string>
+    <string name="welcome_title">Yaxshimusiz, men Maro</string>
     <string name="welcome_lead">Tëlëfoningizdiki shexsiy yardemchi.\nNëme qilidighanliqingizni ëytsingiz, arqa supida sizning orningizda püttürimen.</string>
     <string name="welcome_note">Bashlashtin burun bir modël seplesh we tëlëfon meshghulatini ëchish kërek, texminen 3 minut</string>
     <string name="welcome_start">Tengsheshni bashlash</string>

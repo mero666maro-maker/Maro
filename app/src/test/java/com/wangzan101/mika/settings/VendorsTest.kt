@@ -20,6 +20,10 @@ class VendorsTest {
         assertEquals("id 不能重复", Vendors.all.size, Vendors.all.map { it.id }.toSet().size)
     }
 
+    @Test fun freeNoKeyVendorsComeFirstInSetup() {
+        assertEquals(listOf("kilo", "pollinations", "ovh", "aihorde"), Vendors.all.take(4).map { it.id })
+    }
+
     @Test fun everyNonCustomPresetBelongsToOneVendor() {
         val local = setOf("Ollama", "LM Studio", ProviderPresets.custom.label)
         ProviderPresets.all.filter { it.label !in local }.forEach { p ->
